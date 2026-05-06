@@ -1,0 +1,43 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_USER: devuser
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: telco
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - 1432:5432
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+    command: >
+      postgres
+      -c max_connections=250
+      -c shared_buffers=2GB
+
+  postgres-test:
+    image: postgres:14
+    container_name: postgres-test
+    environment:
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: testpass
+      POSTGRES_DB: telco-test
+    ports:
+      - "14321:5432"
+    volumes:
+      - ./postgres_data_test:/var/lib/postgresql/data
+    command: >
+      postgres
+      -c max_connections=100
+      -c shared_buffers=512MB
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"

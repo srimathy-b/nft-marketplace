@@ -1,0 +1,2674 @@
+basePath: /api/v1/
+definitions:
+  handlers.StatusResponse:
+    properties:
+      message:
+        type: string
+      status:
+        type: string
+      timestamp:
+        type: string
+      version:
+        type: string
+    type: object
+  models.AppConfig:
+    properties:
+      config_id:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      description:
+        type: string
+      feature_x:
+        type: boolean
+      feature_y:
+        type: boolean
+      status:
+        type: string
+      timezone:
+        type: string
+      updated_at:
+        type: string
+      version:
+        type: integer
+    type: object
+  models.AppConfigReq:
+    properties:
+      description:
+        type: string
+      feature_x:
+        type: boolean
+      feature_y:
+        type: boolean
+      timezone:
+        description: required
+        type: string
+      version:
+        type: integer
+    required:
+    - timezone
+    type: object
+  models.ApproveOrRejectRequest:
+    properties:
+      approve_status:
+        type: string
+      approved_by:
+        type: string
+      comments:
+        type: string
+      rate_id:
+        type: string
+      rate_type:
+        type: string
+    type: object
+  models.Batches:
+    properties:
+      batch_id:
+        type: string
+      created_at:
+        type: string
+      cycle:
+        type: string
+      err: {}
+      error_count:
+        type: integer
+      errors:
+        type: integer
+      failed_rows:
+        items:
+          additionalProperties:
+            type: string
+          type: object
+        type: array
+      file_id:
+        type: string
+      file_name:
+        type: string
+      header_check_passed:
+        type: boolean
+      header_missing_cols:
+        items:
+          type: string
+        type: array
+      partner_name:
+        type: string
+      reason:
+        type: string
+      records:
+        type: integer
+      sample_corrections:
+        additionalProperties:
+          type: string
+        type: object
+      schema_version:
+        type: number
+      status:
+        type: string
+      table_name:
+        type: string
+      type:
+        type: string
+      type_check_errors:
+        items:
+          type: string
+        type: array
+      type_check_passed:
+        type: boolean
+      updated_at:
+        type: string
+      uploaded_by:
+        type: string
+      validation_results:
+        $ref: '#/definitions/models.ValidationResults'
+    type: object
+  models.CDRFiles:
+    properties:
+      batch_id:
+        type: string
+      created_at:
+        type: string
+      err: {}
+      error_count:
+        type: integer
+      failed_rows:
+        items:
+          additionalProperties:
+            type: string
+          type: object
+        type: array
+      file_id:
+        type: string
+      file_name:
+        type: string
+      header_check_passed:
+        type: boolean
+      header_missing_cols:
+        items:
+          type: string
+        type: array
+      partner_name:
+        type: string
+      reason:
+        type: string
+      records:
+        type: integer
+      sample_corrections:
+        additionalProperties:
+          type: string
+        type: object
+      schema_version:
+        type: number
+      status:
+        type: string
+      table_name:
+        type: string
+      type:
+        type: string
+      type_check_errors:
+        items:
+          type: string
+        type: array
+      type_check_passed:
+        type: boolean
+      updated_at:
+        type: string
+      uploaded_on:
+        type: string
+    type: object
+  models.CDRIDStatus:
+    properties:
+      b_duration_sec:
+        type: integer
+      cdr_id:
+        type: string
+      id:
+        type: string
+      mismatch_type:
+        description: DurationSec  int    `json:"duration_sec" binding:"required"`
+        type: string
+      status:
+        type: string
+    required:
+    - b_duration_sec
+    - id
+    - status
+    type: object
+  models.CDRQueryRequest:
+    properties:
+      end_range:
+        description: Row number end
+        example: 0
+        type: integer
+      pageReq:
+        $ref: '#/definitions/models.PageReq'
+      start_range:
+        description: Row number start
+        example: 0
+        type: integer
+      user_role:
+        example: ""
+        type: string
+    type: object
+  models.CreateExternalRateReq:
+    properties:
+      applicable_from:
+        type: string
+      applicable_to:
+        type: string
+      created_by:
+        description: to be removed
+        type: string
+      description:
+        type: string
+      operator_type:
+        type: string
+      rate_details:
+        items:
+          $ref: '#/definitions/models.RateRequestDetails'
+        type: array
+      rate_name:
+        type: string
+      rate_ref_id:
+        type: string
+      user_role:
+        type: string
+    type: object
+  models.CreatePartnerRequest:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      name:
+        type: string
+      partner_id:
+        type: string
+      timezone:
+        type: string
+    type: object
+  models.Dispute:
+    properties:
+      comments:
+        type: string
+      dispute_title:
+        type: string
+      dispute_type:
+        type: string
+    type: object
+  models.DisputeHistory:
+    properties:
+      comments:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      dispute_id:
+        type: string
+      id:
+        type: integer
+      status:
+        type: string
+    type: object
+  models.DisputeUpdateRequest:
+    properties:
+      comments:
+        type: string
+      status:
+        type: string
+    type: object
+  models.DynamicTableQueryRequest:
+    properties:
+      page_req:
+        allOf:
+        - $ref: '#/definitions/models.PageReq'
+        description: same pagination struct you already use
+      table_name:
+        description: dynamic table
+        type: string
+    type: object
+  models.GenericQueryRequest:
+    properties:
+      pageReq:
+        $ref: '#/definitions/models.PageReq'
+      user_role:
+        example: ""
+        type: string
+    type: object
+  models.GetReconciliationRequest:
+    properties:
+      operator_type:
+        type: string
+      run_id:
+        type: string
+    type: object
+  models.ListRateRequest:
+    properties:
+      operator_type:
+        type: string
+      page_req:
+        $ref: '#/definitions/models.PageReq'
+      rate_type:
+        type: string
+    type: object
+  models.Operator:
+    properties:
+      code:
+        type: string
+      created_at:
+        description: CreatedBy  string    ` json:"created_by"`
+        type: string
+      email:
+        type: string
+      email_sent:
+        type: boolean
+      name:
+        type: string
+      operator_id:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.PageReq:
+    properties:
+      filter:
+        $ref: '#/definitions/models.Sort'
+      from_date:
+        example: ""
+        type: string
+      isEnabled:
+        type: boolean
+      multiple_filters:
+        items:
+          $ref: '#/definitions/models.Sort'
+        type: array
+      page:
+        example: 1
+        type: integer
+      pageSize:
+        example: 10
+        type: integer
+      search:
+        example: ""
+        type: string
+      sort:
+        $ref: '#/definitions/models.Sort'
+      to_date:
+        example: ""
+        type: string
+    type: object
+  models.PaginationResponse:
+    properties:
+      items: {}
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total_count:
+        type: integer
+    type: object
+  models.Parameter:
+    properties:
+      condition:
+        type: string
+      metric:
+        type: string
+      threshold_value:
+        type: number
+      unit:
+        type: string
+    type: object
+  models.Partner:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      created_at:
+        type: string
+      name:
+        type: string
+      partner_id:
+        type: string
+      status:
+        type: string
+      timezone:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.Rate:
+    properties:
+      applicable_from:
+        type: string
+      applicable_to:
+        type: string
+      approved_by_1:
+        type: string
+      approved_by_2:
+        type: string
+      approver1_comments:
+        type: string
+      approver2_comments:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      created_user_role:
+        type: string
+      description:
+        type: string
+      ext_rate_ref_id:
+        type: string
+      notes:
+        type: string
+      operator_type:
+        type: string
+      rate_id:
+        type: string
+      rate_name:
+        type: string
+      rate_type:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: string
+      version:
+        type: number
+    type: object
+  models.RateApprovalRequest:
+    properties:
+      rate_id:
+        type: string
+      rate_type:
+        type: string
+    type: object
+  models.RateDetail:
+    properties:
+      applicable_from:
+        type: string
+      applicable_to:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: string
+      current_flag:
+        type: boolean
+      detail_id:
+        type: string
+      enable_tiered_rate:
+        type: boolean
+      from_prefix:
+        type: string
+      notes:
+        type: string
+      parameter:
+        items:
+          $ref: '#/definitions/models.Parameter'
+        type: array
+      rate:
+        type: number
+      rate_ref_id:
+        type: string
+      tier:
+        items:
+          $ref: '#/definitions/models.Tier'
+        type: array
+      to_prefix:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: string
+      version:
+        type: number
+    type: object
+  models.RateRequest:
+    properties:
+      applicable_from:
+        type: string
+      applicable_to:
+        type: string
+      description:
+        type: string
+      operator_type:
+        type: string
+      rate_details:
+        items:
+          $ref: '#/definitions/models.RateRequestDetails'
+        type: array
+      rate_name:
+        type: string
+    type: object
+  models.RateRequestDetails:
+    properties:
+      enable_tiered_rate:
+        type: boolean
+      from_prefix:
+        type: string
+      notes:
+        type: string
+      parameters:
+        items:
+          $ref: '#/definitions/models.Parameter'
+        type: array
+      rate:
+        type: number
+      tiers:
+        items:
+          $ref: '#/definitions/models.Tier'
+        type: array
+      to_prefix:
+        type: string
+    type: object
+  models.ReconciliationAnalytics:
+    properties:
+      disputes:
+        type: integer
+      matched_count:
+        type: integer
+      mismatch_count:
+        type: integer
+      total_calls:
+        type: integer
+    type: object
+  models.ReconciliationRequest:
+    properties:
+      operator_type:
+        example: Airtel
+        type: string
+      pageReq:
+        $ref: '#/definitions/models.PageReq'
+      supplier:
+        example: supplier123
+        type: string
+      user_role:
+        example: ""
+        type: string
+    type: object
+  models.Report:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: string
+      cycle:
+        type: string
+      disputes_raised:
+        type: integer
+      generated_at:
+        type: string
+      id:
+        type: integer
+      match_pct:
+        type: number
+      partner_name:
+        type: string
+      updated_at:
+        type: string
+      variance_usd:
+        type: number
+    type: object
+  models.Role:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      name:
+        type: string
+      role_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.RoleReq:
+    properties:
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  models.Sort:
+    properties:
+      key:
+        example: ""
+        type: string
+      value:
+        example: ""
+        type: string
+    type: object
+  models.TableName:
+    properties:
+      a_hash:
+        type: string
+      a_masked:
+        type: string
+      a_number:
+        type: string
+      applied_rate:
+        type: number
+      b_duration_sec:
+        type: integer
+      b_hash:
+        type: string
+      b_masked:
+        type: string
+      b_number:
+        type: string
+      call_type:
+        type: string
+      cdr_id:
+        type: string
+      charge_amount:
+        type: number
+      created_at:
+        type: string
+      currency:
+        type: string
+      dest_country_code:
+        type: string
+      duration_sec:
+        type: integer
+      end_time:
+        type: string
+      file_id:
+        type: string
+      id:
+        type: string
+      mismatch_type:
+        type: string
+      operator_id:
+        type: string
+      orig_country_code:
+        type: string
+      processing_status:
+        type: string
+      pulse_rounded:
+        type: integer
+      rate_deck_version:
+        type: string
+      rate_prefix:
+        type: string
+      route_code:
+        type: string
+      start_time:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.Tier:
+    properties:
+      rate_per_min:
+        type: number
+      total_volume_from:
+        type: number
+      total_volume_to:
+        type: number
+    type: object
+  models.UpdateCDRStatusRequest:
+    properties:
+      cdr_missing_records:
+        items:
+          $ref: '#/definitions/models.TableName'
+        type: array
+      records:
+        items:
+          $ref: '#/definitions/models.CDRIDStatus'
+        type: array
+      table_name:
+        type: string
+      table_registry_id:
+        type: string
+    required:
+    - records
+    - table_name
+    - table_registry_id
+    type: object
+  models.UpdateExternalRateStatusRequest:
+    properties:
+      approved_by:
+        description: to be removed
+        type: string
+      comments:
+        type: string
+      rate_ref_id:
+        type: string
+      status:
+        type: string
+    type: object
+  models.UpdatePartnerRequest:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      name:
+        type: string
+      status:
+        type: string
+      timezone:
+        type: string
+    type: object
+  models.UpdateRateDetailRequest:
+    properties:
+      applicable_from:
+        type: string
+      applicable_to:
+        type: string
+      detail_id:
+        type: string
+      enable_tiered_rate:
+        type: boolean
+      from_prefix:
+        type: string
+      notes:
+        type: string
+      operator_type:
+        type: string
+      parameters:
+        items:
+          $ref: '#/definitions/models.Parameter'
+        type: array
+      rate:
+        type: number
+      rate_id:
+        type: string
+      rate_ref_id:
+        type: string
+      tiers:
+        items:
+          $ref: '#/definitions/models.Tier'
+        type: array
+      to_prefix:
+        type: string
+      updated_by:
+        description: to be removed
+        type: string
+    type: object
+  models.UpdateRateDetailsResponse:
+    properties:
+      rate:
+        $ref: '#/definitions/models.Rate'
+      rate_details:
+        items:
+          $ref: '#/definitions/models.RateDetail'
+        type: array
+    type: object
+  models.UserCreateRequest:
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+    required:
+    - email
+    - name
+    - roles
+    type: object
+  models.UserUpdateRequest:
+    properties:
+      name:
+        type: string
+      roles:
+        items:
+          type: string
+        type: array
+      status:
+        type: string
+    required:
+    - name
+    - roles
+    type: object
+  models.ValidationResults:
+    properties:
+      header_checks:
+        type: string
+      invalid_records:
+        type: integer
+      schema_version:
+        type: number
+      type_checks:
+        type: string
+    type: object
+  models.Version:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: string
+      version:
+        type: number
+    type: object
+  models.VersionResponse:
+    properties:
+      rate_id:
+        type: string
+      version:
+        items:
+          $ref: '#/definitions/models.Version'
+        type: array
+    type: object
+  utils.ErrorResponseBody:
+    properties:
+      Code:
+        type: integer
+      Message:
+        type: string
+      Status:
+        type: string
+    type: object
+  utils.ResponseBody:
+    properties:
+      Code:
+        type: integer
+      Data: {}
+      Message:
+        type: string
+      Status:
+        type: string
+    type: object
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API for telco backend system
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Telco Backend
+  version: "1.0"
+paths:
+  /audit:
+    get:
+      description: Retrieve audit logs filtered by entity_type, entity_id, and date
+        range
+      parameters:
+      - description: Entity type filter
+        in: query
+        name: entity_type
+        type: string
+      - description: Entity ID filter
+        in: query
+        name: entity_id
+        type: string
+      - description: From date (YYYY-MM-DD)
+        in: query
+        name: from
+        type: string
+      - description: To date (YYYY-MM-DD)
+        in: query
+        name: to
+        type: string
+      - description: Page number
+        in: query
+        name: page
+        type: integer
+      - description: Page size
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List audit logs
+      tags:
+      - Audit
+  /batches/{id}:
+    get:
+      description: Fetch a single Batch by its id
+      parameters:
+      - description: Batch ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Batches'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Batch by ID
+      tags:
+      - Batches
+  /batches/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch Batches with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Batches (paginated)
+      tags:
+      - Batches
+  /cdrFiles/{id}:
+    get:
+      description: Fetch a single CDR by its id
+      parameters:
+      - description: CDR ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.CDRFiles'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get CDR by ID
+      tags:
+      - CDRFiles
+  /cdrFiles/download:
+    get:
+      description: Downloads a CDR file from File Service (via proxy call)
+      parameters:
+      - description: File name
+        in: query
+        name: file_name
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Download CDR File
+      tags:
+      - CDRFiles
+  /cdrFiles/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch CDR Files with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List CDR Files (paginated)
+      tags:
+      - CDRFiles
+  /cdrFiles/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: CDR Update Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateCDRStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Update CDR Status
+      tags:
+      - TableRegistry
+  /config:
+    post:
+      consumes:
+      - application/json
+      description: Fetch configs with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Configs (paginated)
+      tags:
+      - Config
+  /config/{config_id}:
+    get:
+      description: Fetch a single config by its config_id
+      parameters:
+      - description: Config ID
+        in: path
+        name: config_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.AppConfig'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Config by ID
+      tags:
+      - Config
+  /config/add:
+    post:
+      consumes:
+      - application/json
+      description: Insert a new config or update an existing config
+      parameters:
+      - description: Config request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.AppConfigReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.AppConfigReq'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Save Config
+      tags:
+      - Config
+  /disputes/{id}:
+    get:
+      description: Fetch a single Dispute by its id (includes evidence & history)
+      parameters:
+      - description: Dispute ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Dispute'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Dispute by ID
+      tags:
+      - Disputes
+  /disputes/{id}/history:
+    get:
+      description: Retrieve all status change history for a specific dispute
+      parameters:
+      - description: Dispute ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  items:
+                    $ref: '#/definitions/models.DisputeHistory'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get dispute history by dispute ID
+      tags:
+      - Disputes
+  /disputes/{id}/update:
+    put:
+      consumes:
+      - application/json
+      description: Update dispute comments or status by ID
+      parameters:
+      - description: Dispute ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated dispute payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.DisputeUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Update an existing Dispute
+      tags:
+      - Disputes
+  /disputes/create:
+    post:
+      consumes:
+      - application/json
+      description: Create a new dispute record
+      parameters:
+      - description: Dispute payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.Dispute'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Dispute'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Create a new Dispute
+      tags:
+      - Disputes
+  /disputes/evidence/{id}/download:
+    get:
+      description: Download evidence file by evidence ID
+      parameters:
+      - description: Evidence ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: File download
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Download evidence file
+      tags:
+      - Disputes
+  /disputes/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch Disputes with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Disputes (paginated & filterable)
+      tags:
+      - Disputes
+  /disputes/status-summary:
+    get:
+      description: Retrieve dispute count summary grouped by each status (Open, Sent,
+        Resolved, etc.)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  additionalProperties:
+                    format: int64
+                    type: integer
+                  type: object
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get total dispute count grouped by status
+      tags:
+      - Disputes
+  /health:
+    get:
+      consumes:
+      - '*/*'
+      description: Returns server health status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.StatusResponse'
+      summary: Health check
+      tags:
+      - Health
+  /partners:
+    post:
+      consumes:
+      - application/json
+      description: Create a new partner
+      parameters:
+      - description: User request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreatePartnerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Partner'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Create Partner
+      tags:
+      - Partner
+  /partners/{id}:
+    delete:
+      parameters:
+      - description: Partner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Soft Delete Partner
+      tags:
+      - Partner
+    get:
+      description: Fetch a single Partner by its id
+      parameters:
+      - description: Partner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Partner'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Partner by ID
+      tags:
+      - Partner
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Partner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Partner
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdatePartnerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Update Partner
+      tags:
+      - Partner
+  /partners/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch Partners with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Partners (paginated)
+      tags:
+      - Partner
+  /rate/approval:
+    post:
+      consumes:
+      - application/json
+      description: send rate for approval
+      parameters:
+      - description: Send Rate for approval payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.RateApprovalRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: send rate for approval
+      tags:
+      - Rates
+  /rate/approveOrReject:
+    post:
+      consumes:
+      - application/json
+      description: approve or reject rate
+      parameters:
+      - description: Approve/Reject Rate payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ApproveOrRejectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: approve or reject rate
+      tags:
+      - Rates
+  /rates:
+    post:
+      consumes:
+      - application/json
+      description: Create a new rate record
+      parameters:
+      - description: Rate payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.RateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Rate'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Create a new Rate
+      tags:
+      - Rates
+  /rates/external:
+    post:
+      consumes:
+      - application/json
+      description: Create a new external rate record
+      parameters:
+      - description: Create external rate payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateExternalRateReq'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Rate'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      summary: Create External Rate
+      tags:
+      - Rates
+  /rates/external/update/details:
+    post:
+      consumes:
+      - application/json
+      description: update external rate details by rate id
+      parameters:
+      - description: Update External rate details payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateRateDetailRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.UpdateRateDetailsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      summary: update existing external rate details
+      tags:
+      - Rates
+  /rates/external/update/status:
+    post:
+      consumes:
+      - application/json
+      description: update external rate status by rate id
+      parameters:
+      - description: Update External rate status payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateExternalRateStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.UpdateRateDetailsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      summary: update existing external rate status
+      tags:
+      - Rates
+  /rates/id/{rate_id}:
+    get:
+      description: Get Rate Details for rate id
+      parameters:
+      - description: Rate ID
+        in: path
+        name: rate_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.UpdateRateDetailsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Rate Details by rate id
+      tags:
+      - Rates
+  /rates/list:
+    post:
+      consumes:
+      - application/json
+      description: list all rates with pagination
+      parameters:
+      - description: List Rates payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ListRateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: list all rates
+      tags:
+      - Rates
+  /rates/update:
+    post:
+      consumes:
+      - application/json
+      description: Update an existing Rate details by ID
+      parameters:
+      - description: Update Rate payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateRateDetailRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.UpdateRateDetailsResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Update existing Rate
+      tags:
+      - Rates
+  /rates/version/{rate_id}:
+    get:
+      description: Get versions of rate
+      parameters:
+      - description: Rate ID
+        in: path
+        name: rate_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.VersionResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get versions of rate
+      tags:
+      - Rates
+  /ready:
+    get:
+      consumes:
+      - '*/*'
+      description: Checks if the application is ready to serve traffic
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.StatusResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/handlers.StatusResponse'
+      summary: Readiness check
+      tags:
+      - Health
+  /reconciliation/{table_name}/analytics:
+    get:
+      description: GetAnalytics by its table_name
+      parameters:
+      - description: table_name
+        in: path
+        name: table_name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.ReconciliationAnalytics'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Reconciliation Analytics by Table name
+      tags:
+      - Reconciliations
+  /reconciliation/detail:
+    post:
+      description: GetReconciliationDetail by its run id and operator type
+      parameters:
+      - description: GetReconciliationRequest
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GetReconciliationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data: {}
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Reconciliation Detail
+      tags:
+      - Reconciliations
+  /reconciliation/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch Reconciliations with pagination, search, and filters
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ReconciliationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Reconciliations (paginated)
+      tags:
+      - Reconciliations
+  /reconciliation_by_name:
+    post:
+      consumes:
+      - application/json
+      description: Fetch reconciliation rows using a dynamic table name with pagination,
+        search, filters, and sorting
+      parameters:
+      - description: Pagination, Filters & Dynamic Table Name
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.DynamicTableQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List reconciliation records from a dynamic table (paginated)
+      tags:
+      - Reconciliations
+  /reports/{id}:
+    get:
+      description: Fetch a single Report by its ID
+      parameters:
+      - description: Report ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Report'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get Report by ID
+      tags:
+      - Reports
+  /reports/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch Reports with pagination, search, and filters
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Reports (paginated)
+      tags:
+      - Reports
+  /roles:
+    post:
+      consumes:
+      - application/json
+      description: Create a new role with name, status and created_by
+      parameters:
+      - description: Role object
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/models.RoleReq'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Role'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Create a new role
+      tags:
+      - Roles
+  /roles/{id}:
+    delete:
+      description: Delete a role from the system by its ID
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Delete role by ID
+      tags:
+      - Roles
+    get:
+      description: Get details of a role by its ID
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Role'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get role by ID
+      tags:
+      - Roles
+    put:
+      consumes:
+      - application/json
+      description: Update role details (name, status, etc.)
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Role object
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/models.RoleReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Role'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Update role by ID
+      tags:
+      - Roles
+  /roles/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch roles with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Roles (paginated)
+      tags:
+      - Roles
+  /tableName/{name}:
+    post:
+      consumes:
+      - application/json
+      description: Fetch one registry (is_reconciliation=false), read its CDRs records
+      parameters:
+      - description: Table Name
+        in: path
+        name: name
+        required: true
+        type: string
+      - description: FetchCDR with pagination
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CDRQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Fetch CDR records from table for reconciliation
+      tags:
+      - TableRegistry
+  /tableRegistry/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch Table Registry with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Table Registry (paginated)
+      tags:
+      - TableRegistry
+  /users:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user with roles
+      parameters:
+      - description: User request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserCreateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Operator'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Create User
+      tags:
+      - User
+  /users/{id}:
+    delete:
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Soft Delete User
+      tags:
+      - User
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Roles
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.ResponseBody'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Update User Roles
+      tags:
+      - User
+  /users/{user_id}:
+    get:
+      description: Fetch a single user by its user_id
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.Operator'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: Get User by ID
+      tags:
+      - User
+  /users/list:
+    post:
+      consumes:
+      - application/json
+      description: Fetch users with pagination, search, filters, and sorting
+      parameters:
+      - description: Pagination & Filter
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.GenericQueryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.ResponseBody'
+            - properties:
+                Data:
+                  $ref: '#/definitions/models.PaginationResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponseBody'
+      security:
+      - BearerAuth: []
+      summary: List Users (paginated)
+      tags:
+      - User
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

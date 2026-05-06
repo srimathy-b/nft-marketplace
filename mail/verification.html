@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Verification</title>
+</head>
+<body>
+<p>Dear {{.UserName}},</p>
+
+<p>Welcome to our system! You have been successfully registered with the role:</p>
+
+<p>
+    <strong>Role:</strong> {{.UserRole}}
+
+    <strong>Email:</strong> {{.EmailID}}
+</p>
+
+<p>
+    To continue, please complete your verification by clicking the secure link below:
+</p>
+
+<p>
+    🔗 <a href="{{.SecureFormURL}}" target="_blank">{{.SecureFormURL}}</a>
+</p>
+
+<p>
+    If you did not request this registration, please ignore this email or contact our support team immediately.
+</p>
+
+
+
+<p>Best regards,
+
+    <strong>Telco System</strong></p>
+</body>
+</html>

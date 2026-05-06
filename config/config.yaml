@@ -1,0 +1,48 @@
+server:
+  port: 2579
+  host: "localhost:2579"
+database:
+  host: "103.189.172.221"
+  port: 5432
+  user: "devuser"
+  password: "Mgu7Hdh2XlFM"
+  dbname: "telco"
+  injectorDBName: "telco-db-injector"
+  sslmode: "disable"
+sentry:
+    dsn: ""
+    environment: "production"
+    release: "1.0.0"
+    enableTracing: true
+    attachStacktrace: true
+    tracesSampleRate: 1.0
+    debug: true
+    sendDefaultPii: true
+logger:
+  level: "info"
+prometheusConfig:
+  metricsPort: 0000
+initDBSchema: false
+initDBScriptPath: db/init/schemas.sql
+auth0Credentials:
+  domain: https://telco-dev.us.auth0.com/
+  audience: auth0 telco backend api
+mailCredentials:
+  host: smtp.gmail.com
+  port: 587
+  sender: notification.krypc@gmail.com
+  password: "jnqo rwoa acua szti"
+  base_url: "http://localhost:5173"
+services:
+  injector:
+     base_url: "https://telco-injector-dev.krypc.com/api/v1/"
+  reconciliation:
+     base_url: "https://telco-rec-dev.krypc.com/api/v1/"
+batch_scheduler:
+  time: 1
+  timezone: "UTC"
+jwt:
+  secret: "3f8c1a97e2bc4df0a6d91b728e54c3af9d7e21b4c8f033ab7248c9de18f4a6c2"
+  issuer: "recon-service"
+  source: "recon"
+  token_type: "internal"
